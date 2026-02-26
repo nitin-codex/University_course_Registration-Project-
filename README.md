@@ -138,9 +138,9 @@ Real-world university database system design
 
 👨‍🎓 Submitted By
 
-Nitin Kumar - (2410030118)
-Anuj Yadav - (2410030070)
-Piyush Kumar - (2410030105)
+Nitin Kumar - (2410030118),
+Anuj Yadav - (2410030070),
+Piyush Kumar - (2410030105),
 Sumit Raushan - (2410030115)
 
 
