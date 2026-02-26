@@ -1,0 +1,67 @@
+create database University_course_registration;
+use University_course_registration;
+
+-- ==========================================
+-- 1. STUDENT TABLE
+-- ==========================================
+
+CREATE TABLE Student (
+    student_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    department VARCHAR(100) NOT NULL,
+    year INT CHECK (year BETWEEN 1 AND 4)
+);
+
+-- ==========================================
+-- 2. FACULTY TABLE
+-- ==========================================
+
+CREATE TABLE Faculty (
+    faculty_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    faculty_name VARCHAR(100) NOT NULL,
+    department VARCHAR(100) NOT NULL
+);
+
+-- ==========================================
+-- 3. COURSE TABLE
+-- ==========================================
+
+CREATE TABLE Course (
+    course_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL,
+    credits INT NOT NULL CHECK (credits > 0),
+    department VARCHAR(100),
+    faculty_id INT UNSIGNED,
+
+    CONSTRAINT fk_course_faculty
+        FOREIGN KEY (faculty_id)
+        REFERENCES Faculty(faculty_id)
+        ON DELETE SET NULL
+);
+
+-- ==========================================
+-- 4. ENROLLMENT TABLE (M:N Resolution)
+-- ==========================================
+
+CREATE TABLE Enrollment (
+    enrollment_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    student_id INT UNSIGNED NOT NULL,
+    course_id INT UNSIGNED NOT NULL,
+    semester VARCHAR(20) NOT NULL,
+    grade VARCHAR(5),
+
+    CONSTRAINT fk_enrollment_student
+        FOREIGN KEY (student_id)
+        REFERENCES Student(student_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_enrollment_course
+        FOREIGN KEY (course_id)
+        REFERENCES Course(course_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT unique_enrollment
+        UNIQUE (student_id, course_id, semester)
+);
+
+-- END OF DATABASE STRUCTURE
